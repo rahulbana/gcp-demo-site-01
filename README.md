@@ -23,6 +23,9 @@ gcp-demo-site-01/
 ├── .dockerignore           # Docker build ignore list
 ├── Dockerfile              # Container definition (Python 3.11-slim)
 ├── app.py                  # Flask application entry point
+├── cleanup.sh              # cleanup shell script
+├── deploy.py               # Deployment shell script
+├── redeploy.py             # Re-deployment shell script
 ├── requirements.txt        # Python dependencies
 └── README.md               # Project documentation
 ```
@@ -143,6 +146,47 @@ docker rm lifestyle-app
 ```
 
 ---
+
+
+### 5. Deployment script(on cloud run)
+
+```
+# Make the script executable
+chmod +x cleanup.sh
+
+# Run deployment command
+./deploy.sh
+```
+
+---
+
+
+### 6. Re-deployment script(on cloud run)
+
+```
+# Make the script executable
+chmod +x redeploy.sh
+
+# Run re-deployment command
+./redeploy.sh
+```
+
+---
+
+
+### 7. Cleanup script(on cloud run)
+
+```
+# Make the script executable
+chmod +x cleanup.sh
+
+# Run cleanup command
+./cleanup.sh
+```
+
+---
+
+
 
 ## 🔌 API Endpoints
 

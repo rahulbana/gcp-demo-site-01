@@ -2,3 +2,10 @@ docker build -t lifestyle-portal .
 
 docker run -d -p 5000:5000 --name lifestyle-coach-app lifestyle-portal
 
+
+chmod +x cleanup.sh
+chmod +x deploy.sh
+chmod +x redeploy.sh
+
+
+
