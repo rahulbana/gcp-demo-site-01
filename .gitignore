@@ -11,3 +11,4 @@ venv/
 .dockerignore
 .env
 *.log
+*.zip
