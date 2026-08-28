@@ -4,7 +4,7 @@ FROM python:3.11-slim
 # Prevent Python from writing .pyc files and buffer stdout/stderr
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=5000
+    PORT=8080
 
 # Set working directory inside the container
 WORKDIR /app
@@ -21,7 +21,7 @@ RUN useradd -m appuser && chown -R appuser:appuser /app
 USER appuser
 
 # Expose the default Flask/Gunicorn port
-EXPOSE 5000
+EXPOSE 8080
 
 # Run with Gunicorn using 4 workers bound to all interfaces
-CMD ["gunicorn", "--workers=4", "--bind=0.0.0.0:5000", "app:app"]
+CMD ["gunicorn", "--workers=4", "--bind=0.0.0.0:8080", "app:app"]

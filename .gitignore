@@ -10,5 +10,4 @@ venv/
 .gitignore
 .dockerignore
 .env
-Dockerfile
 *.log
