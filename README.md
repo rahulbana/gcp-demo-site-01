@@ -73,10 +73,10 @@ pip install -r requirements.txt
 
 * **Production Mode (Gunicorn - Linux/macOS):**
   ```bash
-  gunicorn -w 4 -b 0.0.0.0:5000 app:app
+  gunicorn -w 4 -b 0.0.0.0:8080 app:app
   ```
 
-Visit `http://localhost:5000` in your browser.
+Visit `http://localhost:8080` in your browser.
 
 ---
 
@@ -91,10 +91,10 @@ docker build -t lifestyle-portal .
 ### 2. Run the Container
 
 ```bash
-docker run -d -p 5000:5000 --name lifestyle-app lifestyle-portal
+docker run -d -p 8080:8080 --name lifestyle-app lifestyle-portal
 ```
 
-The application is now accessible at `http://localhost:5000`.
+The application is now accessible at `http://localhost:8080`.
 
 ---
 
@@ -201,7 +201,7 @@ chmod +x cleanup.sh
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `PORT` | `5000` | Port on which the application serves requests |
+| `PORT` | `8080` | Port on which the application serves requests |
 | `FLASK_DEBUG` | `False` | Enables development debugging and live-reloading |
 | `SECRET_KEY` | *(Generated string)* | Encryption key for session management |
 

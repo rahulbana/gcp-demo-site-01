@@ -11,7 +11,7 @@ SERVICE_NAME="lifestyle-app-service"
 REPO_NAME="app-repo"
 IMAGE_NAME="lifestyle-app"
 TAG="v$(date +%Y%m%d%H%M%S)" # Timestamp-based tag for unique builds
-CONTAINER_PORT="5000"
+CONTAINER_PORT="8080"
 
 echo "=========================================="
 echo "Project ID : ${PROJECT_ID}"
