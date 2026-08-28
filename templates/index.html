@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura | Elevate Your Life, Mind & Habits</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS Variables & Design System
+       ========================================================================== */
+    :root {
+      --primary: #2D5A43;          /* Deep Forest Green */
+      --primary-hover: #224533;
+      --primary-light: #EBF3EE;
+      --accent: #D4A373;           /* Warm Sand / Ochre */
+      --accent-soft: #FAEDCD;
+      --dark: #1F2421;             /* Charcoal Slate */
+      --muted: #5C6760;            /* Soft Muted Gray */
+      --light: #FBFBFA;            /* Warm Off-White */
+      --white: #FFFFFF;
+      --border: #E5E9E6;
+      
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      
+      --shadow-sm: 0 2px 8px rgba(31, 36, 33, 0.04);
+      --shadow-md: 0 8px 24px rgba(31, 36, 33, 0.08);
+      --shadow-lg: 0 16px 36px rgba(31, 36, 33, 0.12);
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      padding: 0.35rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       3. Buttons & Interactive Elements
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(45, 90, 67, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(45, 90, 67, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #F4F6F4;
+      border-color: #D0D7D2;
+    }
+
+    /* ==========================================================================
+       4. Navigation Bar
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(251, 251, 250, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 233, 230, 0.6);
+      z-index: 1000;
+      height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand i {
+      stroke: var(--primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      color: var(--dark);
+    }
+
+    /* ==========================================================================
+       5. Hero Section
+       ========================================================================== */
+    .hero-section {
+      padding: 8.5rem 0 5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      color: var(--dark);
+    }
+
+    .hero-content h1 span {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .trust-metrics {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-img-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-img-wrapper img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+
+    .floating-card {
+      position: absolute;
+      background: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .floating-card-1 {
+      bottom: 2rem;
+      left: -2rem;
+    }
+
+    .floating-card-icon {
+      background: var(--accent-soft);
+      color: #936335;
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+    }
+
+    /* ==========================================================================
+       6. Pillars / Services Section
+       ========================================================================== */
+    .services-section {
+      padding: 5rem 0;
+      background: #F4F7F5;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 2.25rem 2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(45, 90, 67, 0.2);
+    }
+
+    .service-icon {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      display: inline-flex;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .service-link {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* ==========================================================================
+       7. Programs & Pricing
+       ========================================================================== */
+    .pricing-section {
+      padding: 6rem 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .pricing-card.featured {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+      transform: scale(1.04);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.25rem 0.85rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pricing-header h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-card.featured .pricing-header p {
+      color: #D2DFD7;
+    }
+
+    .price-wrap {
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .period {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pricing-card.featured .period {
+      color: #D2DFD7;
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .pricing-features li {
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .pricing-features i {
+      stroke: var(--primary);
+    }
+
+    .pricing-card.featured .pricing-features i {
+      stroke: var(--accent);
+    }
+
+    .pricing-card .btn {
+      width: 100%;
+    }
+
+    .pricing-card.featured .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .pricing-card.featured .btn-primary:hover {
+      background: var(--accent-soft);
+      color: var(--dark);
+    }
+
+    /* ==========================================================================
+       8. FAQ Accordion
+       ========================================================================== */
+    .faq-section {
+      padding: 5rem 0;
+      background: #F4F7F5;
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--dark);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      padding-bottom: 1.25rem;
+    }
+
+    .faq-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       9. Footer
+       ========================================================================== */
+    footer {
+      background: var(--dark);
+      color: #A3ACA5;
+      padding: 4.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .footer-brand .brand {
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      max-width: 300px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       10. Responsive Breakpoints (Tablets, iPads, Mobile)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .pricing-card.featured {
+        transform: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 868px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .hero-description {
+        margin: 0 auto 2rem;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .trust-metrics {
+        justify-content: center;
+      }
+
+      .floating-card-1 {
+        left: 1rem;
+        bottom: 1rem;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 76px);
+        background: var(--white);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 3rem 2rem;
+        gap: 1.75rem;
+        transition: left 0.35s ease-in-out;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-menu.active {
+        left: 0;
+      }
+
+      .nav-actions .btn-primary {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-section {
+        padding-top: 6.5rem;
+      }
+
+      .trust-metrics {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <i data-lucide="sparkles"></i> Aura
+      </a>
+      
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#about" class="nav-link">Philosophy</a></li>
+        <li><a href="#pillars" class="nav-link">Pillars</a></li>
+        <li><a href="#programs" class="nav-link">Programs</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#programs" class="btn btn-primary">Book Consultation</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu" id="menuIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge"><i data-lucide="zap" style="width: 14px; height: 14px;"></i> Holistic Transformation</span>
+          <h1>Design a life you don't need an <span>escape from.</span></h1>
+          <p class="hero-description">
+            Tailored 1-on-1 lifestyle coaching for leaders, creators, and professionals. Build sustainable habits, mental clarity, and physical vitality.
+          </p>
+          <div class="hero-actions">
+            <a href="#programs" class="btn btn-primary">Start Your Journey <i data-lucide="arrow-right" style="width: 16px;"></i></a>
+            <a href="#pillars" class="btn btn-secondary">Explore The Pillars</a>
+          </div>
+          <div class="trust-metrics">
+            <div class="metric">
+              <span class="metric-value">500+</span>
+              <span class="metric-label">Clients Coached</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">94%</span>
+              <span class="metric-label">Habit Retention</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">4.9/5</span>
+              <span class="metric-label">Average Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=1000&q=80" alt="Mindful lifestyle and wellness coach" loading="lazy" />
+          </div>
+          <div class="floating-card floating-card-1">
+            <div class="floating-card-icon">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem;">Personalized Blueprint</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">Customized to your daily rhythm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section" id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">The Framework</span>
+          <h2 class="section-title">Four Pillars of Sustainable Change</h2>
+          <p class="section-subtitle">Real transformation requires alignment across your daily habits, mind, body, and long-term vision.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="brain"></i></div>
+            <h3>Mental Clarity</h3>
+            <p>Master stress reduction protocols, mindfulness, and cognitive reframing to overcome burnout.</p>
+            <a href="#programs" class="service-link">Learn more <i data-lucide="chevron-right" style="width: 16px;"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="activity"></i></div>
+            <h3>Energy & Vitality</h3>
+            <p>Optimize sleep cycles, sustainable nutrition, and physical movement without extreme restrictions.</p>
+            <a href="#programs" class="service-link">Learn more <i data-lucide="chevron-right" style="width: 16px;"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="repeat"></i></div>
+            <h3>Habit Architecture</h3>
+            <p>Design micro-routines and friction-free systems that stick effortlessly into your schedule.</p>
+            <a href="#programs" class="service-link">Learn more <i data-lucide="chevron-right" style="width: 16px;"></i></a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="compass"></i></div>
+            <h3>Life Direction</h3>
+            <p>Clarify your personal values, set boundaries, and cultivate deep alignment between work and living.</p>
+            <a href="#programs" class="service-link">Learn more <i data-lucide="chevron-right" style="width: 16px;"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing-section" id="programs">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Coaching Programs</span>
+          <h2 class="section-title">Choose Your Level of Support</h2>
+          <p class="section-subtitle">Every plan includes high-touch coaching, bespoke accountability, and concrete action plans.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Habit Reset</h3>
+              <p>Ideal for self-starters needing a clear roadmap and structure.</p>
+            </div>
+            <div class="price-wrap">
+              <span class="price">$299</span>
+              <span class="period">/ month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 18px;"></i> Bi-weekly 1:1 strategy calls</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Custom habit tracking dashboard</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Asynchronous email support</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Monthly routine audit</li>
+            </ul>
+            <a href="#" class="btn btn-secondary">Get Started</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <span class="featured-tag">Most Popular</span>
+            <div class="pricing-header">
+              <h3>Complete Alignment</h3>
+              <p>High-touch coaching for comprehensive lifestyle transformation.</p>
+            </div>
+            <div class="price-wrap">
+              <span class="price">$599</span>
+              <span class="period">/ month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 18px;"></i> Weekly 1:1 deep-dive video calls</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Daily WhatsApp / Slack access</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Personalized nutrition & sleep plan</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Monthly progress & metrics review</li>
+            </ul>
+            <a href="#" class="btn btn-primary">Apply For Coaching</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Executive Immersion</h3>
+              <p>Tailored for founders, executives, and high-performance individuals.</p>
+            </div>
+            <div class="price-wrap">
+              <span class="price">$1,199</span>
+              <span class="period">/ month</span>
+            </div>
+            <ul class="pricing-features">
+              <li><i data-lucide="check" style="width: 18px;"></i> Unlimited 1:1 calls on-demand</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> 24/7 priority VIP access</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Quarterly in-person strategy retreat</li>
+              <li><i data-lucide="check" style="width: 18px;"></i> Comprehensive bio-routine sync</li>
+            </ul>
+            <a href="#" class="btn btn-secondary">Schedule Inquire Call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How is lifestyle coaching different from therapy?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Therapy often focuses on healing past wounds and mental health diagnosis. Lifestyle coaching is future-focused, actionable, and systems-driven—focusing on bridging the gap between where you are today and where you want your daily life to be.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How much time commitment is needed per week?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Most clients spend around 45–60 minutes on their weekly 1:1 call, plus 10–15 minutes each day executing micro-habits and logging progress in their portal.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Are calls held virtually or in-person?</span>
+              <i data-lucide="chevron-down" class="faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>All regular sessions are held via secure HD video calls (Zoom/Google Meet), allowing clients across any timezone to participate seamlessly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand"><i data-lucide="sparkles"></i> Aura</a>
+          <p>Helping modern professionals design intentional routines, sustainable health, and purposeful lives.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#pillars">Framework</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Preferences</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Substack Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Lifestyle Coaching. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Mobile Navigation Drawer Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('active');
+      menuIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
+      lucide.createIcons();
+    });
+
+    // Close menu when clicking navigation links on mobile
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navMenu.classList.contains('active')) {
+          navMenu.classList.remove('active');
+          menuIcon.setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        }
+      });
+    });
+
+    // FAQ Accordion Interaction
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+
+        // Close all other accordion items
+        faqItems.forEach(otherItem => {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isActive) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
